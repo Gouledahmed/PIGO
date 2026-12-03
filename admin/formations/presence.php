@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__.'/../modules_common.php';module_csrf_check();$pdo=getPDO();$fid=(int)($_POST['formation']??0);$vol=(int)($_POST['volunteer']??0);$presence=trim($_POST['presence']??'');if(!in_array($presence,['PRESENT','ABSENT','EXCUSE'],true)){module_flash('Présence invalide.');}else{$pdo->prepare('UPDATE INSCRIPTION_FORMATION SET presence=? WHERE id_formation=? AND id_benevole=?')->execute([$presence,$fid,$vol]);module_flash('Présence mise à jour.');}header('Location: voir.php?id='.$fid);exit;

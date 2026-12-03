@@ -1,0 +1,7 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../modules_common.php';
+$pdo=getPDO();$month=$_GET['month']??date('Y-m');if(!preg_match('/^\d{4}-\d{2}$/',$month))$month=date('Y-m');$start=$month.'-01';$end=date('Y-m-t',strtotime($start));$s=$pdo->prepare('SELECT a.*,p.nom_projet FROM ACTIVITE a JOIN PROJET p ON p.id_projet=a.id_projet WHERE (a.date_debut BETWEEN ? AND ?) OR (a.date_fin BETWEEN ? AND ?) ORDER BY a.date_debut');$s->execute([$start,$end,$start,$end]);$rows=$s->fetchAll();module_header('Calendrier des activités','activities','Vue mensuelle des activités planifiées.');
+?>
+<div class="m-toolbar"><form method="get"><input type="month" name="month" value="<?=e($month)?>"><button class="m-btn m-btn-primary">Afficher</button></form><a class="m-btn" href="index.php">Liste</a></div><div class="m-card"><table class="m-table"><thead><tr><th>Date</th><th>Activité</th><th>Projet</th><th>Lieu</th><th>Statut</th><th></th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><?=e($r['date_debut']??'—')?> → <?=e($r['date_fin']??'—')?></td><td><?=e($r['nom_activite'])?></td><td><?=e($r['nom_projet'])?></td><td><?=e($r['lieu']??'—')?></td><td><?=e($r['statut'])?></td><td><a class="m-btn" href="voir.php?id=<?=$r['id_activite']?>">Dossier</a></td></tr><?php endforeach?><?php if(!$rows):?><tr><td colspan="6">Aucune activité ce mois.</td></tr><?php endif?></tbody></table></div>
+<?php module_footer();

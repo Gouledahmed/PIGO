@@ -1,0 +1,8 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../modules_common.php';
+$q=trim((string)($_GET['q']??''));$sql="SELECT r.*,d.id_don,u.nom,u.prenom FROM RECU r JOIN DON d ON d.id_don=r.id_don JOIN DONATEUR dt ON dt.id_donateur=d.id_donateur JOIN UTILISATEUR u ON u.id_utilisateur=dt.id_utilisateur";$params=[];
+if($q!==''){$sql.=" WHERE r.numero_recu LIKE :numero OR u.nom LIKE :nom OR u.prenom LIKE :prenom OR d.id_don=:id";$like='%'.$q.'%';$params=['numero'=>$like,'nom'=>$like,'prenom'=>$like,'id'=>(int)$q];}
+$sql.=" ORDER BY r.date_emission DESC";$s=$pdo->prepare($sql);$s->execute($params);$rows=$s->fetchAll();
+module_header('Reçus de dons','donations.receipts');?>
+<div class="m-card"><form method="get"><label>Recherche<input name="q" value="<?=e($q)?>" placeholder="Numéro, donateur ou ID du don"></label><button class="m-btn primary">Rechercher</button></form><table class="m-table"><thead><tr><th>Numéro</th><th>Date</th><th>Donateur</th><th>Montant</th><th>Don</th><th></th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><?=e($r['numero_recu'])?></td><td><?=e($r['date_emission'])?></td><td><?=e($r['prenom'].' '.$r['nom'])?></td><td><?=number_format((float)$r['montant'],2,',',' ')?></td><td>#<?=$r['id_don']?></td><td><a class="m-btn secondary" href="voir.php?id=<?=$r['id_recu']?>">Voir / imprimer</a></td></tr><?php endforeach;?></tbody></table><p><?=count($rows)?> reçu(s)</p></div><?php module_footer();?>

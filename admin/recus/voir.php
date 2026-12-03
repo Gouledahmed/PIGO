@@ -1,0 +1,6 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../modules_common.php';
+$id=(int)($_GET['id']??0);$s=$pdo->prepare("SELECT r.*,d.type_don,d.description don_description,u.nom,u.prenom,u.email FROM RECU r JOIN DON d ON d.id_don=r.id_don JOIN DONATEUR dt ON dt.id_donateur=d.id_donateur JOIN UTILISATEUR u ON u.id_utilisateur=dt.id_utilisateur WHERE r.id_recu=?");$s->execute([$id]);$r=$s->fetch();if(!$r){http_response_code(404);exit('Reçu introuvable.');}
+module_header('Reçu '.$r['numero_recu'],'donations.receipts');?>
+<div class="m-card" style="max-width:800px;margin:auto"><div style="text-align:center"><h1>REÇU DE DON</h1><h2><?=e($r['numero_recu'])?></h2><p>ONG — PIGO</p></div><hr><p><b>Donateur :</b> <?=e($r['prenom'].' '.$r['nom'])?></p><p><b>Email :</b> <?=e($r['email'])?></p><p><b>Date d’émission :</b> <?=e($r['date_emission'])?></p><p><b>Don :</b> #<?=e((string)$r['id_don'])?></p><p><b>Montant :</b> <?=number_format((float)$r['montant'],2,',',' ')?></p><p><b>Description :</b><br><?=nl2br(e($r['description']??$r['don_description']??''))?></p><p>Ce document confirme l’enregistrement du don dans le système PIGO.</p><button class="m-btn primary" onclick="window.print()">Imprimer / PDF</button> <a class="m-btn secondary" href="../dons/voir.php?id=<?=$r['id_don']?>">Retour au don</a></div><?php module_footer();?>

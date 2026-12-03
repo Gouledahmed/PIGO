@@ -1,0 +1,131 @@
+/* ============================================================
+   PIGO — Feuille de style de base (identité "Modern SaaS Dashboard")
+   ============================================================ */
+
+:root {
+    --violet:        #0a9a7a;   /* couleur principale (vert émeraude) */
+    --violet-hover:  #087c62;
+    --violet-dark:   #053a31;   /* sidebar */
+    --violet-soft:   #e4f6f0;
+    --bleu:          #0ea5e9;   /* éléments secondaires */
+    --vert:          #16a34a;   /* succès */
+    --orange:        #f59e0b;   /* avertissements */
+    --rouge:         #dc2626;   /* erreurs */
+    --fond:          #f1f7f5;   /* arrière-plan vert très clair */
+    --blanc:         #ffffff;
+    --texte:         #12302a;
+    --texte-doux:    #5b746d;
+    --bordure:       #dcebe6;
+    --rayon:         14px;
+    --ombre:         0 6px 24px rgba(8, 100, 80, .10);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.5;
+}
+
+h1 { font-size: 1.6rem; margin: 0 0 6px; }
+.muted { color: var(--texte-doux); margin-top: 0; }
+
+/* ---------- Logo ---------- */
+.logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.5rem; font-weight: 700; letter-spacing: .04em; color: var(--blanc);
+}
+.logo-dark { color: var(--violet-dark); margin-bottom: 18px; }
+.logo-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: 12px;
+    background: var(--violet); color: var(--blanc); font-size: 1.2rem;
+}
+.auth-brand .logo-mark { background: rgba(255, 255, 255, .18); }
+
+/* ---------- Boutons ---------- */
+.btn {
+    display: inline-block; padding: 11px 20px;
+    border: 1px solid transparent; border-radius: 10px;
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--violet); color: var(--blanc); box-shadow: 0 4px 12px rgba(10, 154, 122, .35); }
+.btn-primary:hover { background: var(--violet-hover); }
+.btn-secondary { background: var(--violet-soft); color: var(--violet); }
+.btn-outline { background: var(--blanc); color: var(--texte); border-color: var(--bordure); }
+.btn-outline:hover { border-color: var(--violet); color: var(--violet); }
+.btn-block { width: 100%; }
+.inline-form { display: inline; margin: 0; }
+
+/* ---------- Formulaires ---------- */
+.field { margin-bottom: 18px; }
+.field label { display: block; margin-bottom: 6px; font-weight: 600; font-size: .9rem; }
+.field input {
+    width: 100%; padding: 12px 14px;
+    border: 1px solid var(--bordure); border-radius: 10px;
+    font: inherit; background: var(--blanc); transition: border-color .2s, box-shadow .2s;
+}
+.field input:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(10, 154, 122, .18); }
+
+/* ---------- Alertes ---------- */
+.alert { padding: 12px 14px; border-radius: 10px; margin: 16px 0; font-size: .92rem; border-left: 4px solid; }
+.alert-error   { background: #fdecec; border-color: var(--rouge);  color: #8f1d1d; }
+.alert-success { background: #e8f7ee; border-color: var(--vert);   color: #11662f; }
+.alert-info    { background: #e9f1fe; border-color: var(--bleu);   color: #1e4a99; }
+.alert-warning { background: #fef4e2; border-color: var(--orange); color: #8a5a00; }
+
+/* ---------- Page de connexion ---------- */
+.auth-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+
+.auth-brand {
+    background: linear-gradient(160deg, var(--violet-dark), var(--violet));
+    color: var(--blanc); padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+}
+.auth-brand h2 { font-size: 1.9rem; line-height: 1.25; margin: 28px 0 10px; max-width: 420px; }
+.auth-brand p  { max-width: 420px; opacity: .85; }
+
+.auth-main { display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
+.auth-card {
+    width: 100%; max-width: 420px; background: var(--blanc);
+    padding: 36px 32px; border-radius: var(--rayon); box-shadow: var(--ombre);
+}
+
+/* ---------- Pages centrées (choix d'espace, accès refusé, espaces provisoires) ---------- */
+.page-center { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px 16px; }
+.panel {
+    width: 100%; max-width: 520px; background: var(--blanc);
+    padding: 34px 32px; border-radius: var(--rayon); box-shadow: var(--ombre);
+}
+.panel-wide { max-width: 640px; }
+.panel-footer { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+
+.info-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+.info-table td { padding: 9px 4px; border-bottom: 1px solid var(--bordure); }
+.info-table td:first-child { color: var(--texte-doux); width: 40%; }
+
+/* ---------- Cartes de choix d'espace ---------- */
+.space-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+.space-grid form { margin: 0; }
+.space-card {
+    width: 100%; height: 100%; text-align: left; font: inherit; cursor: pointer;
+    display: flex; flex-direction: column; gap: 6px; padding: 20px;
+    background: var(--blanc); border: 1px solid var(--bordure); border-radius: var(--rayon);
+    transition: border-color .2s, box-shadow .2s, transform .15s;
+}
+.space-card:hover { border-color: var(--violet); box-shadow: var(--ombre); transform: translateY(-2px); }
+.space-card small { color: var(--texte-doux); }
+.space-icon { font-size: 1.8rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+    .auth-layout { grid-template-columns: 1fr; }
+    .auth-brand { display: none; }
+}
+
+.logo-mark img { display: block; width: 100%; height: 100%; border-radius: inherit; }
+.logo-mark:has(img) { background: none; box-shadow: 0 4px 12px rgba(0,0,0,.2); }

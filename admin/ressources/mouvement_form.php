@@ -1,0 +1,8 @@
+<?php
+require_once __DIR__.'/_common.php';
+$id=(int)($_GET['id']??0);$s=$pdo->prepare('SELECT * FROM RESSOURCE WHERE id_ressource=? AND actif=1');$s->execute([$id]);$r=$s->fetch();if(!$r){http_response_code(404);exit('Ressource introuvable/inactive');}
+$err='';
+if($_SERVER['REQUEST_METHOD']==='POST'){try{r_post_check();$type=$_POST['type']??'';$qty=(float)($_POST['quantite']??0);$motif=trim($_POST['motif']??'');$comment=trim($_POST['commentaire']??'');if($motif==='')throw new RuntimeException('Le motif est obligatoire.');r_stock_move($pdo,$id,$type,$qty,$motif,$comment);module_flash('Mouvement enregistré et stock mis à jour.');header('Location: /PIGO/admin/ressources/mouvements.php');exit;}catch(Throwable $e){$err=$e->getMessage();}}
+module_header('Mouvement de stock','resources.movements','Entrée ou sortie de stock.');
+?>
+<div class="m-card"><h2><?=e($r['nom'])?></h2><p>Stock actuel : <strong><?=r_number($r['quantite_stock'])?> <?=e($r['unite'])?></strong></p><?php if($err):?><div class="m-alert"><?=e($err)?></div><?php endif;?><form method="post" class="m-form"><?=csrfField()?><div class="m-grid"><label>Type<select name="type"><option value="ENTREE">Entrée</option><option value="SORTIE">Sortie</option></select></label><label>Quantité<input type="number" step="0.001" min="0.001" name="quantite" required></label><label>Motif *<input name="motif" required></label><label>Commentaire<textarea name="commentaire"></textarea></label></div><div class="m-form-actions"><button class="m-btn primary">Valider</button><a class="m-btn secondary" href="/PIGO/admin/ressources/index.php">Retour au catalogue</a></div></form></div><?php module_footer();?>

@@ -1,0 +1,8 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../modules_common.php';
+module_csrf_check();
+$pdo=getPDO();$id=(int)($_POST['id']??0);$name=trim($_POST['nom_projet']??'');$budget=$_POST['budget_previsionnel']!==''?$_POST['budget_previsionnel']:null;$progress=(int)($_POST['taux_avancement']??0);$start=$_POST['date_debut']?:null;$end=$_POST['date_fin']?:null;$responsible=(int)($_POST['id_utilisateur_responsable']??0)?:null;
+if($name===''||$progress<0||$progress>100||($budget!==null&&(!is_numeric($budget)||(float)$budget<0))||($start&&$end&&$end<$start)){module_flash('Données invalides : vérifiez le nom, budget, progression et dates.');header('Location: form.php'.($id?'?id='.$id:''));exit;}
+$data=[trim($_POST['description']??'')?:null,trim($_POST['objectif']??'')?:null,$start,$end,$budget,$progress,trim($_POST['statut']??'PLANIFIE'),$responsible];
+try{if($id){$s=$pdo->prepare('UPDATE PROJET SET nom_projet=?,description=?,objectif=?,date_debut=?,date_fin=?,budget_previsionnel=?,taux_avancement=?,statut=?,id_utilisateur_responsable=? WHERE id_projet=?');$s->execute(array_merge([$name],$data,[$id]));}else{$s=$pdo->prepare('INSERT INTO PROJET(nom_projet,description,objectif,date_debut,date_fin,budget_previsionnel,taux_avancement,statut,id_utilisateur_responsable) VALUES(?,?,?,?,?,?,?,?,?)');$s->execute(array_merge([$name],$data));$id=(int)$pdo->lastInsertId();}module_flash('Projet enregistré.');header('Location: voir.php?id='.$id);exit;}catch(Throwable $e){error_log('[PIGO projets] '.$e->getMessage());module_flash('Erreur lors de l’enregistrement. Vérifiez la migration SQL.');header('Location: form.php'.($id?'?id='.$id:''));exit;}

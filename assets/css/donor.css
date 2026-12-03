@@ -1,0 +1,26 @@
+/* PIGO — Espace donateur (complète volunteer.css, partagé pour les pages "espace") */
+.d-actions{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
+.d-light{background:#e4f6f0!important;color:#087c62!important;box-shadow:none!important}
+.d-thanks{color:#5b746d;font-size:.92rem;line-height:1.6;margin:0}
+.d-form-card{max-width:860px}
+.d-types{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.d-type{position:relative;cursor:pointer}
+.d-type input{position:absolute;opacity:0}
+.d-type span{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:2px solid #dcebe6;border-radius:14px;background:#f8fbfa;transition:.2s}
+.d-type small{color:#5b746d}
+.d-type input:checked+span{border-color:#0a9a7a;background:#e4f6f0;box-shadow:0 0 0 4px rgba(10,154,122,.12)}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.d-grid .wide{grid-column:1/-1}
+.d-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.88rem;color:#12302a}
+.d-form label small{font-weight:400;color:#6b8a82}
+.d-form input,.d-form select,.d-form textarea{padding:12px 14px;border:1.5px solid #dcebe6;border-radius:12px;font:inherit;background:#f8fbfa;color:#12302a}
+.d-form input:focus,.d-form select:focus,.d-form textarea:focus{outline:none;border-color:#0a9a7a;background:#fff;box-shadow:0 0 0 4px rgba(10,154,122,.14)}
+.d-form input:disabled{opacity:.65}
+.d-note{color:#5b746d;font-size:.88rem;margin:6px 0 16px}
+.d-submit{display:flex;justify-content:flex-end;gap:10px}
+.d-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.d-filters select{padding:9px 12px;border:1.5px solid #dcebe6;border-radius:10px;background:#fff;font:inherit}
+.d-right{margin-left:auto}
+.d-link{color:#087c62;font-weight:700;text-decoration:none}
+.d-link:hover{text-decoration:underline}
+@media(max-width:700px){.d-types,.d-grid{grid-template-columns:1fr}}

@@ -1,0 +1,21 @@
+/* PIGO — Phase 3: gestion des utilisateurs */
+.users-page{max-width:1250px;margin:0 auto;padding:12px 4px 40px;color:#26334b}
+.users-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:26px}
+.users-heading h1{font-size:clamp(1.7rem,3vw,2.5rem);margin:5px 0;color:#26334b}
+.eyebrow{letter-spacing:.16em;font-weight:800;color:#00977f;font-size:.78rem;margin:0}
+.muted{color:#74839a}
+.u-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #d9e5e8;border-radius:10px;padding:10px 14px;background:white;color:#087d70;text-decoration:none;font-weight:700;cursor:pointer}
+.u-btn.primary{background:#008c79;color:white;border-color:#008c79}.u-btn.light{background:#f5f8fa;color:#53647b}.u-btn.small{padding:7px 10px;font-size:.82rem}
+.u-btn.danger{color:#b23b4b;border-color:#f0cbd0}.u-btn.success{color:#087b51;border-color:#c8e8d8}
+.users-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:18px 0}
+.filter-form{display:flex;gap:9px;flex-wrap:wrap}.filter-form input,.filter-form select,.user-form input,.user-form select,.role-select-form select{border:1px solid #dce5ea;border-radius:10px;padding:11px 12px;background:white;color:#26334b}
+.filter-form input{min-width:260px}.users-count{font-weight:700;color:#6c7d91}
+.users-table-wrap{overflow-x:auto;background:white;border:1px solid #e0e8ec;border-radius:16px;box-shadow:0 8px 24px #1b2c3b08}
+.users-table{width:100%;border-collapse:collapse;min-width:850px}.users-table th{text-align:left;background:#f6f9fb;color:#64748b;padding:14px;font-size:.84rem}.users-table td{padding:14px;border-top:1px solid #edf1f4;vertical-align:middle}.users-table td small{display:block;color:#7d8ba0;margin-top:4px}.actions{display:flex;align-items:center;gap:7px;white-space:nowrap}.actions form{display:inline}
+.status{padding:5px 10px;border-radius:20px;font-size:.78rem;font-weight:800}.status.active{background:#e5f7ef;color:#087c51}.status.inactive{background:#fff0f1;color:#b43c4b}.empty{text-align:center;color:#7a8798;padding:40px!important}
+.users-bottom-links{padding:18px 0}.users-bottom-links a{color:#008b79;font-weight:700}
+.user-form,.rights-grid,.empty-card{background:white;border:1px solid #e0e8ec;border-radius:16px;padding:24px;box-shadow:0 8px 24px #1b2c3b08}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.form-grid label,.role-select-form label{display:flex;flex-direction:column;gap:7px;font-weight:700;color:#42536a}.form-grid input,.form-grid select{width:100%;box-sizing:border-box}
+.role-fieldset{border:1px solid #e1e9ec;border-radius:12px;padding:18px;margin:24px 0}.role-fieldset legend{font-weight:800;color:#087d70;padding:0 8px}.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.role-option{display:flex;align-items:center;gap:10px;border:1px solid #e2e9ed;border-radius:10px;padding:13px;background:#f9fbfc}.role-option input,.right-card input{accent-color:#00947e;width:18px;height:18px}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.role-select-form{max-width:360px;margin:20px 0}.rights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.right-card{display:flex;gap:12px;border:1px solid #e1e9ed;border-radius:12px;padding:15px;align-items:flex-start}.right-card small{display:block;color:#75849a;margin-top:5px;line-height:1.5}.permission-warning{margin-top:20px;background:#fff8e9;border:1px solid #f2dfad;border-radius:12px;padding:15px;color:#75551b}.empty-card{margin:20px 0}
+@media(max-width:700px){.users-heading,.users-toolbar{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.filter-form input{min-width:100%}.users-heading .u-btn{width:100%}}

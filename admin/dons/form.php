@@ -1,0 +1,15 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../modules_common.php';
+$donateurs=$pdo->query("SELECT dt.id_donateur,u.nom,u.prenom,u.email FROM DONATEUR dt JOIN UTILISATEUR u ON u.id_utilisateur=dt.id_utilisateur WHERE dt.statut='ACTIF' ORDER BY u.nom,u.prenom")->fetchAll();
+$data=['id_donateur'=>'','type_don'=>'FINANCIER','montant'=>'','description'=>'','statut'=>'ENREGISTRE'];$errors=[];
+if($_SERVER['REQUEST_METHOD']==='POST'){module_csrf_check();foreach($data as $k=>$v)$data[$k]=trim((string)($_POST[$k]??$v));
+if(!in_array($data['type_don'],['FINANCIER','MATERIEL'],true))$errors[]='Type de don invalide.';
+if(!in_array($data['statut'],['ENREGISTRE','VALIDE','ANNULE'],true))$errors[]='Statut invalide.';
+if((int)$data['id_donateur']<=0)$errors[]='Sélectionnez un donateur.';
+if($data['type_don']==='FINANCIER' && ($data['montant']===''||!is_numeric($data['montant'])||(float)$data['montant']<=0))$errors[]='Le montant financier doit être supérieur à zéro.';
+if($data['type_don']==='MATERIEL'&&$data['description']==='')$errors[]='Décrivez le don matériel.';
+if(!$errors){try{$amount=$data['type_don']==='FINANCIER'?(float)$data['montant']:null;$st=$pdo->prepare("INSERT INTO DON(type_don,montant,description,statut,id_donateur) VALUES(?,?,?,?,?)");$st->execute([$data['type_don'],$amount,$data['description']?:null,$data['statut'],(int)$data['id_donateur']]);module_flash('Don enregistré.');redirect('/admin/dons/index.php');}catch(Throwable $e){$errors[]='Erreur d’enregistrement : '.(APP_DEBUG?$e->getMessage():'veuillez réessayer.');}}
+}
+module_header('Enregistrer un don','donations.list','Saisissez les informations du don.');?>
+<div class="m-card"><form method="post" class="m-form"><?=csrfField()?><div class="m-grid"><label>Donateur *<select name="id_donateur" required><option value="">Sélectionner</option><?php foreach($donateurs as $d):?><option value="<?=$d['id_donateur']?>" <?=$data['id_donateur']==$d['id_donateur']?'selected':''?>><?=e($d['prenom'].' '.$d['nom'].' — '.$d['email'])?></option><?php endforeach;?></select></label><label>Type *<select name="type_don"><option value="FINANCIER" <?=$data['type_don']==='FINANCIER'?'selected':''?>>Financier</option><option value="MATERIEL" <?=$data['type_don']==='MATERIEL'?'selected':''?>>Matériel</option></select></label><label>Montant (financier)<input type="number" name="montant" min="0.01" step="0.01" value="<?=e($data['montant'])?>"></label><label>Statut<select name="statut"><?php foreach(['ENREGISTRE','VALIDE','ANNULE'] as $s):?><option <?=$data['statut']===$s?'selected':''?>><?=$s?></option><?php endforeach;?></select></label><label class="wide">Description / détails du don<textarea name="description" rows="4"><?=e($data['description'])?></textarea></label></div><?php if($errors):?><div class="m-alert error"><?php foreach($errors as $err):?><p><?=e($err)?></p><?php endforeach;?></div><?php endif;?><div class="m-form-actions"><a class="m-btn secondary" href="index.php">Annuler</a><button class="m-btn primary">Enregistrer</button></div></form></div><?php module_footer();?>

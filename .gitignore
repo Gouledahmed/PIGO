@@ -1,0 +1,21 @@
+# Dossiers et fichiers de sauvegarde / archives
+_archive/
+*_backup*/
+PIGO_backup*/
+*.bak
+*.zip
+*.log
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.w
+
+# Fichier de test à ne pas publier
+create_test_admin.php
+
+# Anciennes copies du menu
+config/menu_backup*.php
+config/menuA*.php

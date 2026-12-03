@@ -1,0 +1,7 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../modules_common.php';
+module_csrf_check();$pdo=getPDO();$id=(int)($_POST['id']??0);$name=trim($_POST['nom_activite']??'');$project=(int)($_POST['id_projet']??0);$start=$_POST['date_debut']?:null;$end=$_POST['date_fin']?:null;$resp=(int)($_POST['id_utilisateur_responsable']??0)?:null;
+if(!$name||!$project||($start&&$end&&$end<$start)){module_flash('Veuillez vérifier le nom, le projet et les dates.');header('Location: form.php'.($id?'?id='.$id:''));exit;}
+$data=[$name,trim($_POST['description']??'')?:null,$start,$end,trim($_POST['lieu']??'')?:null,trim($_POST['statut']??'PLANIFIEE'),$project,$resp];
+try{if($id){$s=$pdo->prepare('UPDATE ACTIVITE SET nom_activite=?,description=?,date_debut=?,date_fin=?,lieu=?,statut=?,id_projet=?,id_utilisateur_responsable=? WHERE id_activite=?');$s->execute(array_merge($data,[$id]));}else{$s=$pdo->prepare('INSERT INTO ACTIVITE(nom_activite,description,date_debut,date_fin,lieu,statut,id_projet,id_utilisateur_responsable) VALUES(?,?,?,?,?,?,?,?)');$s->execute($data);$id=(int)$pdo->lastInsertId();}module_flash('Activité enregistrée.');header('Location: voir.php?id='.$id);exit;}catch(Throwable $e){error_log('[PIGO activités] '.$e->getMessage());module_flash('Erreur d’enregistrement.');header('Location: form.php'.($id?'?id='.$id:''));exit;}

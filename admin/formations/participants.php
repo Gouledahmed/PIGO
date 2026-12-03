@@ -1,0 +1,3 @@
+<?php
+require_once __DIR__.'/../modules_common.php';module_csrf_check();$pdo=getPDO();$fid=(int)($_POST['formation']??0);$person=(int)($_POST['person']??0);$type=$_POST['type']??'';
+try{if($type==='volunteer'){$pdo->prepare("INSERT INTO INSCRIPTION_FORMATION(id_benevole,id_formation,statut_inscription) VALUES(?,?,'INSCRIT')")->execute([$person,$fid]);}elseif($type==='beneficiary'){$pdo->prepare("INSERT INTO PARTICIPATION_FORMATION_BENEFICIAIRE(id_beneficiaire,id_formation,statut_inscription) VALUES(?,?,'INSCRIT')")->execute([$person,$fid]);}else throw new Exception();module_flash('Participant inscrit.');}catch(Throwable $e){module_flash('Inscription impossible : doublon, capacité atteinte ou données invalides.');}header('Location: voir.php?id='.$fid);exit;

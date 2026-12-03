@@ -1,0 +1,5 @@
+<?php
+require_once __DIR__.'/../modules_common.php';module_csrf_check();$pdo=getPDO();$id=(int)($_POST['id']??0);$titre=trim($_POST['titre']??'');$d1=$_POST['date_debut']?:null;$d2=$_POST['date_fin']?:null;$cap=$_POST['capacite']!==''?(int)$_POST['capacite']:null;
+if(!$titre||($d1&&$d2&&$d2<$d1)||($cap!==null&&$cap<0)){module_flash('Données invalides.');header('Location: form.php'.($id?'?id='.$id:''));exit;}
+$data=[$titre,trim($_POST['description']??'')?:null,$d1,$d2,trim($_POST['lieu']??'')?:null,$cap,trim($_POST['statut']??'PLANIFIEE')];
+try{if($id){$pdo->prepare('UPDATE FORMATION SET titre=?,description=?,date_debut=?,date_fin=?,lieu=?,capacite=?,statut=? WHERE id_formation=?')->execute(array_merge($data,[$id]));}else{$pdo->prepare('INSERT INTO FORMATION(titre,description,date_debut,date_fin,lieu,capacite,statut) VALUES(?,?,?,?,?,?,?)')->execute($data);$id=(int)$pdo->lastInsertId();}module_flash('Formation enregistrée.');header('Location: voir.php?id='.$id);exit;}catch(Throwable $e){error_log('[PIGO formations] '.$e->getMessage());module_flash('Erreur de sauvegarde.');header('Location: form.php'.($id?'?id='.$id:''));exit;}

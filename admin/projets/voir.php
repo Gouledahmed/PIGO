@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../modules_common.php';
+$pdo=getPDO();$id=(int)($_GET['id']??0);$s=$pdo->prepare("SELECT p.*,CONCAT(u.prenom,' ',u.nom) responsable FROM PROJET p LEFT JOIN UTILISATEUR u ON u.id_utilisateur=p.id_utilisateur_responsable WHERE p.id_projet=?");$s->execute([$id]);$p=$s->fetch();if(!$p){http_response_code(404);exit('Projet introuvable');}
+$a=$pdo->prepare('SELECT * FROM ACTIVITE WHERE id_projet=? ORDER BY date_debut');$a->execute([$id]);$activities=$a->fetchAll();
+module_header('Dossier projet','projects','Détails et activités.');
+?>
+<div class="m-toolbar"><a class="m-btn m-btn-primary" href="form.php?id=<?=$id?>">Modifier</a><a class="m-btn m-btn-primary" href="../activites/form.php?projet=<?=$id?>">+ Ajouter activité</a><a class="m-btn" href="index.php">Retour</a></div>
+<div class="m-card"><h2><?=e($p['nom_projet'])?></h2><p><?=e($p['description']??'')?></p><h3>Objectifs</h3><p><?=nl2br(e($p['objectif']??'—'))?></p><div class="m-grid"><div><b>Budget</b><p><?=number_format((float)$p['budget_previsionnel'],2,',',' ')?></p></div><div><b>Responsable</b><p><?=e($p['responsable']??'Non assigné')?></p></div><div><b>Dates</b><p><?=e($p['date_debut']??'—')?> → <?=e($p['date_fin']??'—')?></p></div><div><b>Statut</b><p><?=e($p['statut'])?></p></div><div><b>Avancement</b><p><?=e((string)$p['taux_avancement'])?>%</p><progress max="100" value="<?=e((string)$p['taux_avancement'])?>"></progress></div></div></div>
+<div class="m-card"><h3>Activités du projet</h3><table class="m-table"><thead><tr><th>Activité</th><th>Dates</th><th>Statut</th><th>Actions</th></tr></thead><tbody><?php foreach($activities as $x):?><tr><td><?=e($x['nom_activite'])?></td><td><?=e($x['date_debut']??'—')?> → <?=e($x['date_fin']??'—')?></td><td><?=e($x['statut'])?></td><td><a class="m-btn" href="../activites/voir.php?id=<?=$x['id_activite']?>">Voir</a></td></tr><?php endforeach?><?php if(!$activities):?><tr><td colspan="4">Aucune activité.</td></tr><?php endif?></tbody></table></div>
+<?php module_footer();
